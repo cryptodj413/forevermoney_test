@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  miner:
+    build:
+      context: .
+      dockerfile: miner/Dockerfile
+    image: sn98-miner:latest
+    ports:
+      - "8000:8000"
+
+  validator:
+    build:
+      context: .
+      dockerfile: validator/Dockerfile
+    image: sn98-validator:latest
+    depends_on:
+      - miner
+    command: ["predict", "--url", "http://miner:8000", "--strategy", "echo", "--message", "hello subnet"]
